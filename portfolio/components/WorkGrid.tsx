@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
 import { upcoming as allUpcoming, type Project, type Upcoming } from "@/lib/projects";
-import { Mark } from "./Icons";
 
 /**
  * Staggered two-column grid of project cards; the first card runs wide.
@@ -35,7 +34,8 @@ export default function WorkGrid({ projects, upcoming = allUpcoming }: { project
           <div className="work work--soon">
             <div className="work__media">
               <div className="soon">
-                <Mark />
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src="/brand/mark-dark.svg" alt="" width={84} height={84} className="soon__mark" />
                 <p className="soon__title">{u.title}</p>
                 <p className="label"><span className="dot" aria-hidden />{u.status}</p>
               </div>

@@ -4,6 +4,11 @@ Direction (Dec 2026): dark, blue-lit, cinematic studio site, modelled on the lay
 (chosen by the owner) while keeping our own 3D developer hero, copy and brand.
 These rules override `design-system/pixvora-studio/MASTER.md`.
 
+## Logo
+- Source: Figma file "Pixvora Studio — Logo". Site uses "05 Primary logo — dark": `public/brand/mark-dark.svg` + "pixvora studio" in Plus Jakarta Sans (Bold / Medium #B3B0A8), via `components/Logo.tsx`.
+- Favicon = "08 Favicon 32" (`app/icon.svg`), home-screen icon = "07 App icon 256" (`app/apple-icon.png`).
+- The logo keeps its own orange `#E4572E` pixel; the site accent stays cyan.
+
 ## Colour
 - Background `#030609`, panels `#0C1721`, text `#F5F5F2`, secondary `#A9ADB4`, rules `rgba(255,255,255,.1)`.
 - Accent cyan `#17C1FE` for arrows, numbers, active nav, focus, the availability dot.

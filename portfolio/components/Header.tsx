@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
 import { nav, site } from "@/lib/site";
-import { Mark } from "./Icons";
+import Logo from "./Logo";
 import Roll from "./Roll";
 
 export default function Header() {
@@ -22,8 +22,7 @@ export default function Header() {
     <header className="header" data-scrolled={scrolled}>
       <div className="header__inner">
         <Link href="/" className="logo" aria-label={`${site.name}, home`}>
-          <Mark />
-          <span>{site.name}</span>
+          <Logo />
         </Link>
         <nav className="nav" aria-label="Main">
           {nav.map((l) => (

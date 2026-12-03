@@ -6,40 +6,44 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import * as THREE from "three";
 
 /**
- * The studio mark (the "P" from the header logo) as glossy black glass-metal,
+ * The studio mark (the crop-P from the header logo) as glossy black glass-metal,
  * lit by blue light strips. It turns as you scroll through the section that contains it.
  */
 
-function markShape() {
-  // Same geometry as the SVG mark (34×34 box, y pointing down); flipped and centred later.
+// Geometry of the Figma mark ("05 Primary logo — dark", 84×84 box, y pointing down):
+// two 13-unit strokes with square ends, and the orange pixel square.
+const HALF = 6.5;
+function lShape(points: [number, number][]) {
   const s = new THREE.Shape();
-  s.moveTo(6, 3);
-  s.lineTo(18.5, 3);
-  s.absarc(18.5, 12.5, 9.5, -Math.PI / 2, Math.PI / 2, false);
-  s.lineTo(13, 22);
-  s.lineTo(13, 31);
-  s.lineTo(6, 31);
+  s.moveTo(points[0][0], points[0][1]);
+  for (const [x, y] of points.slice(1)) s.lineTo(x, y);
   s.closePath();
-  const hole = new THREE.Path();
-  hole.moveTo(13, 9.5);
-  hole.lineTo(18.2, 9.5);
-  hole.absarc(18.2, 12.5, 3, -Math.PI / 2, Math.PI / 2, false);
-  hole.lineTo(13, 15.5);
-  hole.closePath();
-  s.holes.push(hole);
   return s;
 }
+// "M18.48 77.28 V11.76 H53.76": vertical stroke up, then across to the right
+const STROKE_A = lShape([
+  [18.48 - HALF, 77.28], [18.48 - HALF, 11.76 - HALF], [53.76, 11.76 - HALF],
+  [53.76, 11.76 + HALF], [18.48 + HALF, 11.76 + HALF], [18.48 + HALF, 77.28],
+]);
+// "M67.2 25.2 V53.76 H33.6": vertical stroke down, then back to the left
+const STROKE_B = lShape([
+  [67.2 + HALF, 25.2], [67.2 + HALF, 53.76 + HALF], [33.6, 53.76 + HALF],
+  [33.6, 53.76 - HALF], [67.2 - HALF, 53.76 - HALF], [67.2 - HALF, 25.2],
+]);
+const SQUARE = { x: (36.12 + 49.56) / 2, y: (26.04 + 39.48) / 2, size: 49.56 - 36.12 };
+const CENTER = { x: (11.98 + 73.7) / 2, y: (5.26 + 77.28) / 2 };
+const UNIT = 0.022; // Figma units → scene units
 
 function Mark({ section, motion }: { section: React.RefObject<HTMLElement | null>; motion: boolean }) {
   const group = useRef<THREE.Group>(null);
   const invalidate = useThree((s) => s.invalidate);
 
   const geo = useMemo(() => {
-    const g = new THREE.ExtrudeGeometry(markShape(), {
-      depth: 6, bevelEnabled: true, bevelThickness: 0.9, bevelSize: 0.7, bevelSegments: 6, curveSegments: 48,
+    const g = new THREE.ExtrudeGeometry([STROKE_A, STROKE_B], {
+      depth: 9, bevelEnabled: true, bevelThickness: 1, bevelSize: 0.7, bevelSegments: 5,
     });
-    g.translate(-17, -17, -3);
-    g.scale(0.06, -0.06, -0.06); // flip y (SVG is y-down); flipping z too keeps faces pointing outwards
+    g.translate(-CENTER.x, -CENTER.y, -4.5);
+    g.scale(UNIT, -UNIT, -UNIT); // flip y (Figma is y-down); flipping z too keeps faces pointing outwards
     return g;
   }, []);
   useEffect(() => () => geo.dispose(), [geo]);
@@ -71,10 +75,10 @@ function Mark({ section, motion }: { section: React.RefObject<HTMLElement | null
       <mesh geometry={geo}>
         <meshPhysicalMaterial color="#04070b" metalness={0.9} roughness={0.26} clearcoat={1} clearcoatRoughness={0.12} envMapIntensity={1.6} />
       </mesh>
-      {/* the cyan notch from the logo */}
-      <mesh position={[(25 - 17) * 0.06, -(28 - 17) * 0.06, 0]}>
-        <boxGeometry args={[8 * 0.06, 6 * 0.06, 0.42]} />
-        <meshPhysicalMaterial color="#17c1fe" emissive="#0a8fd0" emissiveIntensity={0.9} metalness={0.3} roughness={0.2} clearcoat={1} />
+      {/* the orange pixel square from the logo */}
+      <mesh position={[(SQUARE.x - CENTER.x) * UNIT, -(SQUARE.y - CENTER.y) * UNIT, 0.06]}>
+        <boxGeometry args={[SQUARE.size * UNIT, SQUARE.size * UNIT, 9 * UNIT]} />
+        <meshPhysicalMaterial color="#e4572e" emissive="#b83a17" emissiveIntensity={0.7} metalness={0.2} roughness={0.25} clearcoat={1} />
       </mesh>
     </group>
   );

@@ -1,15 +1,4 @@
-// Small inline icons and the studio mark. All decorative: pair them with visible or sr-only text.
-
-export function Mark() {
-  // A geometric "P": stem plus a bowl, with a cyan notch.
-  return (
-    <svg viewBox="0 0 34 34" aria-hidden="true">
-      <path d="M6 3h12.5a9.5 9.5 0 0 1 0 19H13v9H6z" fill="currentColor" />
-      <path d="M13 9.5h5.2a3 3 0 0 1 0 6H13z" fill="#030609" />
-      <path d="M21 25l8 0 0 6-8 0z" fill="#17c1fe" />
-    </svg>
-  );
-}
+// Small inline icons. All decorative: pair them with visible or sr-only text.
 
 export function ArrowNE({ className }: { className?: string }) {
   return (

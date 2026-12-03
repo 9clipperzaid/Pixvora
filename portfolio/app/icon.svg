@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 34 34"><rect width="34" height="34" fill="#030609"/><path d="M6 3h12.5a9.5 9.5 0 0 1 0 19H13v9H6z" fill="#f5f5f2"/><path d="M13 9.5h5.2a3 3 0 0 1 0 6H13z" fill="#030609"/><path d="M21 25h8v6h-8z" fill="#17c1fe"/></svg>
+<svg width="32" height="32" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+<rect width="32" height="32" fill="#E5E5E5"/>
+<g id="08 Favicon 32" clip-path="url(#clip0_0_1)">
+<rect width="32" height="32" fill="white"/>
+<g id="Mark" clip-path="url(#clip1_0_1)">
+<path id="Vector" d="M7.04004 29.44V4.48001H20.48" stroke-width="15" stroke="#15151A"/>
+<path id="Vector_2" d="M25.6 9.60001V20.48H12.8" stroke-width="15" stroke="#15151A"/>
+<path id="Vector_3" d="M19.1999 9.60001H13.4399V15.36H19.1999V9.60001Z" fill="#E4572E"/>
+</g>
+</g>
+<defs>
+<clipPath id="clip0_0_1">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+<clipPath id="clip1_0_1">
+<rect width="32" height="32" fill="white"/>
+</clipPath>
+</defs>
+</svg>

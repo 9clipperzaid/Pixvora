@@ -26,7 +26,7 @@ export default function Footer() {
             </Link>
           </div>
         )}
-        <span className="wordmark" aria-hidden="true">Pixvora</span>
+        <span className="wordmark" aria-hidden="true">pixvora<span className="wordmark__dot" /></span>
         <div className="footer__bar">
           <span>© {new Date().getFullYear()} {site.name}</span>
           <nav aria-label="Social">
