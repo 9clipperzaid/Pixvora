@@ -2,7 +2,7 @@
 export const site = {
   name: "Pixvora Studio",
   description: "Independent web design and development studio. Fast, considered websites for brands, creators and small teams.",
-  email: "hello@example.com", // TODO: your real email
+  email: "pixvorastudio1@gmail.com",
   availability: "Available for new projects", // e.g. "Booking from February 2027"
   location: "Remote, working worldwide",
   socials: [
