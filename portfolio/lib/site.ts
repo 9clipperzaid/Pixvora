@@ -6,8 +6,8 @@ export const site = {
   availability: "Available for new projects", // e.g. "Booking from February 2027"
   location: "Remote, working worldwide",
   socials: [
-    // TODO: your real profile links (remove any you don't use)
-    { label: "LinkedIn", href: "https://www.linkedin.com/" },
+    // To add LinkedIn later: { label: "LinkedIn", href: "https://www.linkedin.com/in/<your-profile>/" },
+    // (the icon is already in components/Icons.tsx)
     { label: "Instagram", href: "https://www.instagram.com/pixvorastudio_/" },
   ],
 };
