@@ -38,7 +38,7 @@ const CODE: [string, string][][] = [
   [["      <", "#e6edf3"], ["Intro", "#7ee787"], [" availability", "#79c0ff"], ['="open"', "#a5d6ff"], [" />", "#e6edf3"]],
   [["      <", "#e6edf3"], ["Feature", "#7ee787"], [" project", "#79c0ff"], ["={featured}", "#e6edf3"], [" />", "#e6edf3"]],
   [["      <", "#e6edf3"], ["ProjectIndex", "#7ee787"], [" items", "#79c0ff"], ["={projects}", "#e6edf3"], [" />", "#e6edf3"]],
-  [["      <", "#e6edf3"], ["Contact", "#7ee787"], [" email", "#79c0ff"], ['="hello@…"', "#a5d6ff"], [" />", "#e6edf3"]],
+  [["      <", "#e6edf3"], ["Contact", "#7ee787"], [" email", "#79c0ff"], ['="pixvorastudio1@gmail.com"', "#a5d6ff"], [" />", "#e6edf3"]],
   [["    </", "#e6edf3"], ["main", "#7ee787"], [">", "#e6edf3"]],
   [["  );", "#e6edf3"]],
   [["}", "#e6edf3"]],

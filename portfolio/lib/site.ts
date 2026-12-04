@@ -8,7 +8,6 @@ export const site = {
   socials: [
     // TODO: your real profile links (remove any you don't use)
     { label: "LinkedIn", href: "https://www.linkedin.com/" },
-    { label: "GitHub", href: "https://github.com/" },
     { label: "Instagram", href: "https://www.instagram.com/pixvorastudio_/" },
   ],
 };
